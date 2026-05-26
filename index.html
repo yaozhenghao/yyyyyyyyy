@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>消消乐小游戏</title>
+  <link rel="stylesheet" href="style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div class="main-menu" id="mainMenu">
+    <div class="menu-background">
+      <div class="bg-circle bg-circle-1"></div>
+      <div class="bg-circle bg-circle-2"></div>
+      <div class="bg-circle bg-circle-3"></div>
+      <div class="bg-particles">
+        <span class="particle" style="font-size: 1.8rem;">🎯</span>
+        <span class="particle" style="font-size: 2rem;">💎</span>
+        <span class="particle" style="font-size: 1.6rem;">🍀</span>
+        <span class="particle" style="font-size: 2.2rem;">⭐</span>
+        <span class="particle" style="font-size: 1.7rem;">🔮</span>
+        <span class="particle" style="font-size: 1.9rem;">🍊</span>
+        <span class="particle" style="font-size: 1.5rem;">🎲</span>
+        <span class="particle" style="font-size: 2rem;">🎁</span>
+        <span class="particle" style="font-size: 1.8rem;">💫</span>
+        <span class="particle" style="font-size: 1.6rem;">✨</span>
+        <span class="particle" style="font-size: 2.1rem;">🎪</span>
+        <span class="particle" style="font-size: 1.7rem;">🎨</span>
+        <span class="particle" style="font-size: 1.9rem;">🌟</span>
+        <span class="particle" style="font-size: 1.5rem;">💎</span>
+        <span class="particle" style="font-size: 2rem;">🎁</span>
+      </div>
+      <div class="bg-decorations">
+        <span class="deco deco-1">💎</span>
+        <span class="deco deco-2">⭐</span>
+        <span class="deco deco-3">💫</span>
+        <span class="deco deco-4">✨</span>
+        <span class="deco deco-5">🌟</span>
+        <span class="deco deco-6">💎</span>
+      </div>
+    </div>
+
+    <div class="menu-content">
+      <div class="menu-icon">🎮</div>
+      <div class="menu-title">消消乐</div>
+      <div class="menu-subtitle">Match-3 Game</div>
+
+      <div class="menu-stars">
+        <span class="star">⭐</span>
+        <span class="star">⭐</span>
+        <span class="star">⭐</span>
+      </div>
+
+      <div class="menu-buttons">
+        <button class="menu-btn story-mode" onclick="startStoryMode()">
+          <span class="btn-icon">🎮</span>
+          <span class="btn-content">
+            <span class="btn-text">关卡模式</span>
+            <span class="btn-desc">20个精心设计的关卡</span>
+          </span>
+          <span class="btn-glow"></span>
+        </button>
+
+        <button class="menu-btn endless-mode" onclick="startEndlessMode()">
+          <span class="btn-icon">🔄</span>
+          <span class="btn-content">
+            <span class="btn-text">无限模式</span>
+            <span class="btn-desc">挑战你的极限</span>
+          </span>
+          <span class="btn-glow"></span>
+        </button>
+
+        <button class="menu-btn leaderboard-mode" onclick="showLeaderboard()">
+          <span class="btn-icon">🏆</span>
+          <span class="btn-content">
+            <span class="btn-text">排行榜</span>
+            <span class="btn-desc">查看最高分记录</span>
+          </span>
+          <span class="btn-glow"></span>
+        </button>
+      </div>
+
+      <div class="menu-footer">
+        <p>点击相邻方块交换位置</p>
+        <p>消除三个或更多相同图案得分</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="game-container" id="gameContainer" style="display: none;">
+    <div class="game-header-top">
+      <button class="back-btn" onclick="goToMenu()">← 返回</button>
+      <button class="pause-btn" id="pauseBtn" onclick="togglePause()">⏸️ 暂停</button>
+      <span class="game-mode-badge" id="gameModeBadge">关卡模式</span>
+    </div>
+
+    <h1 class="game-title">✨ 消消乐 ✨</h1>
+    <p class="game-desc">点击相邻的方块交换位置，消除三个或更多相同的图案</p>
+
+    <div class="level-info">
+      <span class="level">第 1 关</span>
+      <span class="target-info">目标: <span class="target-score">500</span> 分</span>
+    </div>
+
+    <div class="game-header">
+      <div class="stat">
+        <div class="stat-label">得分</div>
+        <div class="stat-value score">0</div>
+      </div>
+      <div class="stat timer-stat">
+        <div class="stat-label">⏱️ 时间</div>
+        <div class="stat-value time">2:00</div>
+      </div>
+      <div class="stat">
+        <div class="stat-label">剩余步数</div>
+        <div class="stat-value moves">35</div>
+      </div>
+    </div>
+
+    <div class="board" id="board"></div>
+
+    <div class="pause-overlay" id="pauseOverlay" style="display: none;">
+      <div class="pause-content">
+        <div class="pause-icon">⏸️</div>
+        <h2 class="pause-title">游戏暂停</h2>
+        <div class="pause-buttons">
+          <button class="resume-btn" onclick="togglePause()">▶️ 继续游戏</button>
+          <button class="menu-btn-small" onclick="goToMenu()">返回菜单</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="game-over" id="gameOver" style="display: none;">
+      <div class="game-over-content">
+        <div class="game-over-emoji">😢</div>
+        <h2 class="game-over-title">挑战失败</h2>
+        <p class="game-over-desc">步数已用完，再接再厉！</p>
+        <div class="final-score">
+          <div class="final-score-label">最终得分</div>
+          <div class="final-score-value" id="finalScore">0</div>
+        </div>
+        <div class="game-over-buttons">
+          <button class="restart-btn" onclick="resetGame()">重新开始</button>
+          <button class="menu-btn-small" onclick="goToMenu()">返回菜单</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="level-complete" id="levelComplete" style="display: none;">
+      <div class="level-complete-content glow-effect">
+        <div class="particles-container" id="levelParticles"></div>
+        <div class="level-complete-emoji">🎉</div>
+        <h2 class="level-complete-title">关卡通过！</h2>
+        <p class="level-complete-desc">恭喜你完成了这一关</p>
+        <div class="final-score">
+          <div class="final-score-label">本关得分</div>
+          <div class="final-score-value" id="levelScore">0</div>
+        </div>
+        <button class="next-level-btn" onclick="nextLevel()">下一关</button>
+      </div>
+    </div>
+
+    <div class="game-complete" id="gameComplete" style="display: none;">
+      <div class="game-complete-content glow-effect">
+        <div class="particles-container" id="gameParticles"></div>
+        <div class="game-complete-emoji">🏆</div>
+        <h2 class="game-complete-title">恭喜通关！</h2>
+        <p class="game-complete-desc">你已完成所有 20 个关卡！</p>
+        <div class="final-score">
+          <div class="final-score-label">总得分</div>
+          <div class="final-score-value" id="totalScore">0</div>
+        </div>
+        <div class="game-complete-buttons">
+          <button class="restart-btn" onclick="resetGame()">再玩一次</button>
+          <button class="menu-btn-small" onclick="goToMenu()">返回菜单</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="endless-over" id="endlessOver" style="display: none;">
+      <div class="endless-over-content">
+        <div class="endless-over-emoji">🌟</div>
+        <h2 class="endless-over-title">挑战结束</h2>
+        <p class="endless-over-desc">关卡失败</p>
+        <div class="endless-stats">
+          <div class="endless-stat">
+            <div class="stat-label">到达关卡</div>
+            <div class="stat-value" id="endlessLevel">第 1 关</div>
+          </div>
+          <div class="endless-stat">
+            <div class="stat-label">最终得分</div>
+            <div class="stat-value" id="endlessScore">0</div>
+          </div>
+        </div>
+        <div class="endless-over-buttons">
+          <button class="restart-btn" onclick="resetGame()">再来一局</button>
+          <button class="menu-btn-small" onclick="goToMenu()">返回菜单</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="leaderboard-container" id="leaderboardContainer" style="display: none;">
+    <div class="leaderboard-content">
+      <div class="leaderboard-header">
+        <button class="back-btn" onclick="hideLeaderboard()">← 返回</button>
+        <h2 class="leaderboard-title">🏆 排行榜</h2>
+        <div class="placeholder"></div>
+      </div>
+
+      <div class="leaderboard-list" id="leaderboardList">
+        <div class="empty-leaderboard">
+          <div class="empty-emoji">📭</div>
+          <p>暂无记录</p>
+          <p class="empty-desc">快去无限模式挑战高分吧！</p>
+        </div>
+      </div>
+
+      <button class="clear-leaderboard-btn" onclick="clearLeaderboard()">清空记录</button>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
